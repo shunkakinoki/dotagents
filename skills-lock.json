@@ -3620,6 +3620,13 @@
       "skillPath": "skills/smux/SKILL.md",
       "skillFolderHash": "cdaaf4397d928e44d0bd404b331feec71588af04"
     },
+    "socratic-tutor": {
+      "source": "janestreet/agent_skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/janestreet/agent_skills.git",
+      "skillPath": "socratic-tutor/SKILL.md",
+      "skillFolderHash": "13f2666c7b404ce5a0a4b93a3613b99e415a48bc"
+    },
     "sol-loop": {
       "source": "t3dotgg/tstack",
       "sourceType": "github",

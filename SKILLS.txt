@@ -113,6 +113,9 @@ Jakubantalik/transitions.dev transitions-dev,transitions-polish
 # jakubkrehel/make-interfaces-feel-better (1 total) - keep all
 jakubkrehel/make-interfaces-feel-better
 
+# janestreet/agent_skills (1 total) - keep all
+janestreet/agent_skills
+
 # juxt/allium (6 total) - keep all
 juxt/allium allium,distill,elicit,propagate,tend,weed
 
