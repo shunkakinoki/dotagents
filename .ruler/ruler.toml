@@ -23,6 +23,8 @@ output_path_config = ".codex/config.json"
 
 [agents.codex.mcp]
 enabled = true
+# Codex and Gemini CLI read only their own merge_strategy, not [mcp].
+merge_strategy = "overwrite"
 
 [agents.cursor]
 enabled = true
@@ -55,6 +57,9 @@ output_path = ".idx/airules.md"
 
 [agents.gemini-cli]
 enabled = true
+
+[agents.gemini-cli.mcp]
+merge_strategy = "overwrite"
 
 [agents.kilocode]
 enabled = true
@@ -92,8 +97,10 @@ enabled = true
 
 # --- MCP Configuration ---
 [mcp]
-# MCP merge strategy: 'merge' or 'overwrite' (default: 'merge')
-merge_strategy = "merge"
+# Overwrite so servers removed from mcp.json are also removed from every agent
+# config; 'merge' kept retired entries (including ones that expanded tokens
+# into argv) alive on hosts indefinitely.
+merge_strategy = "overwrite"
 
 # --- Skills Configuration ---
 # Skills are synced natively to each agent's skills directory (e.g. ~/.claude/skills/)
