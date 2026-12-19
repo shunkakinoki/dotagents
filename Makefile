@@ -20,7 +20,7 @@ SKILLS_GLOBAL_LOCK := $(HOME)/.agents/.skill-lock.json
 SKILLS_PROJECT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 SKILLS_CLI := $(SKILLS_PROJECT_DIR)/node_modules/.bin/skills
 
-MCP_SRC := $(dir $(lastword $(MAKEFILE_LIST))).ruler/mcp.json
+MCP_SRC := $(dir $(lastword $(MAKEFILE_LIST)))mcp.json
 MCP_TARGET_DIRS := $(HOME)/.cursor $(HOME)/.claude $(HOME)/.codex
 MCP_SETTINGS_TARGETS := $(addsuffix /settings.local.json,$(MCP_TARGET_DIRS)) $(dir $(lastword $(MAKEFILE_LIST)))../.claude/settings.local.json
 
@@ -190,7 +190,7 @@ skills-sync: ## Sync root skills to agent-specific directories (preserves extern
 # ====================================================================================
 
 .PHONY: mcp-sync
-mcp-sync: ## Sync MCP configuration from .ruler/mcp.json to CLI tools.
+mcp-sync: ## Sync MCP configuration from mcp.json to CLI tools.
 	@if [ ! -f $(MCP_SRC) ]; then \
 		echo "Error: $(MCP_SRC) not found"; \
 		exit 1; \

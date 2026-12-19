@@ -95,6 +95,41 @@ enabled = true
 # MCP merge strategy: 'merge' or 'overwrite' (default: 'merge')
 merge_strategy = "merge"
 
+[mcp_servers.agent-desktop]
+command = "agent-desktop"
+args = ["mcp"]
+
+[mcp_servers.ChromeDevtools]
+command = "chrome-devtools-mcp"
+args = ["--autoConnect", "--channel=beta"]
+
+[mcp_servers.Context7]
+command = "context7-mcp"
+args = []
+
+[mcp_servers.MemPalace]
+command = "python3-mempalace"
+args = ["-m", "mempalace.mcp_server"]
+
+[mcp_servers.Mobbin]
+url = "https://api.mobbin.com/mcp"
+
+[mcp_servers.Serena]
+command = "serena"
+args = ["start-mcp-server"]
+
+[mcp_servers.T3Code]
+command = "t3"
+args = ["acp-mcp-bridge"]
+
+[mcp_servers.T3Code.env]
+T3_ACP_MCP_ENDPOINT = "${T3_ACP_MCP_ENDPOINT}"
+T3_ACP_MCP_AUTHORIZATION = "${T3_ACP_MCP_AUTHORIZATION}"
+
+[mcp_servers.XcodeBuildMCP]
+command = "xcodebuildmcp"
+args = ["mcp"]
+
 # --- Skills Configuration ---
 # Skills are synced natively to each agent's skills directory (e.g. ~/.claude/skills/)
 # via `make skills-sync`. Disabling Ruler expansion avoids 26k+ of redundant verbose
