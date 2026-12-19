@@ -97,9 +97,10 @@ enabled = true
 
 # --- MCP Configuration ---
 [mcp]
-# Overwrite so servers removed from mcp.json are also removed from every agent
-# config; 'merge' kept retired entries (including ones that expanded tokens
-# into argv) alive on hosts indefinitely.
+# Overwrite so servers removed from mcp.json are purged from managed agent
+# configs; 'merge' kept retired entries (including ones that expanded tokens
+# into argv) alive on hosts indefinitely. Ruler always merges OpenCode and
+# OpenHands configs, so retired servers there need manual cleanup.
 merge_strategy = "overwrite"
 
 # --- Skills Configuration ---
