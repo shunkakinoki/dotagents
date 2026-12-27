@@ -547,13 +547,6 @@
       "skillPath": "plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
       "skillFolderHash": "34c04c20e477303f31e2cbe38f76ba822e21ee29"
     },
-    "caam": {
-      "source": "shunkakinoki/private-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/shunkakinoki/private-skills.git",
-      "skillPath": "skills/caam/SKILL.md",
-      "skillFolderHash": "bc410135c7b7d4aa3b6ba0aac24f27428b00d61e"
-    },
     "cass": {
       "source": "shunkakinoki/private-skills",
       "sourceType": "github",
