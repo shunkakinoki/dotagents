@@ -106,7 +106,7 @@ def main() -> int:
     if "claude-code" in sources:
         candidates.extend(scan_claude_code(session_id, cwd, budget, warnings))
     if "codex" in sources:
-        candidates.extend(scan_codex(session_id, cwd, budget, warnings))
+        candidates.extend(scan_codex(session_id, budget, warnings))
     if "grok-build" in sources:
         candidates.extend(scan_grok_build(session_id, cwd, budget, warnings))
 
@@ -212,9 +212,8 @@ def scan_claude_code(
 
 
 def scan_codex(
-    session_id: str, cwd: Path, budget: ScanBudget, warnings: list[str]
+    session_id: str, budget: ScanBudget, warnings: list[str]
 ) -> list[dict[str, Any]]:
-    del cwd
     candidates: list[dict[str, Any]] = []
     for root in codex_session_roots():
         if not root.is_dir():
@@ -326,11 +325,9 @@ def claude_project_slug(cwd: Path) -> str:
 
 
 def walk_files(root: Path, budget: ScanBudget, warnings: list[str]):
-    for path, is_dir, is_file in walk_entries(root, budget, warnings):
+    for path, _, is_file in walk_entries(root, budget, warnings):
         if is_file:
             yield path
-        elif is_dir:
-            continue
 
 
 def walk_dirs(root: Path, budget: ScanBudget, warnings: list[str]):

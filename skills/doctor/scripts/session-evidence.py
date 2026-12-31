@@ -333,8 +333,6 @@ def _shell_segment_mutation(tokens: list[str]) -> tuple[bool, str | None]:
                 if token == "-C" and index + 1 < len(args):
                     git_workspace = args[index + 1]
                 index += 2
-            elif token.startswith(("--git-dir=", "--work-tree=", "--namespace=")):
-                index += 1
             elif token.startswith("-"):
                 index += 1
             else:
